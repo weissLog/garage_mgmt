@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Car Details{% endblock %}
+
+{% block content %}
+<h1>Car Details</h1>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">{{ car.brand }} {{ car.model }}</h5>
+        <p class="card-text">
+            <strong>Registration Number:</strong> {{ car.registration_number }}<br>
+            <strong>Number of Doors:</strong> {{ car.number_of_doors }}
+        </p>
+        <a href="{% url 'parc:car_update' car.pk %}" class="btn btn-warning">Edit</a>
+        <a href="{% url 'parc:car_delete' car.pk %}" class="btn btn-danger">Delete</a>
+        <a href="{% url 'parc:car_list' %}" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+{% endblock %}

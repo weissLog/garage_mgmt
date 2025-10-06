@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}motorcycle Details{% endblock %}
+
+{% block content %}
+<h1>motorcycle Details</h1>
+<div class="motorcycled">
+    <div class="motorcycled-body">
+        <h5 class="motorcycled-title">{{ motorcycle.brand }} {{ motorcycle.model }}</h5>
+        <p class="motorcycled-text">
+            <strong>Registration Number:</strong> {{ motorcycle.registration_number }}<br>
+            <strong>Number of Doors:</strong> {{ motorcycle.number_of_doors }}
+        </p>
+        <a href="{% url 'parc:motorcycle_update' motorcycle.pk %}" class="btn btn-warning">Edit</a>
+        <a href="{% url 'parc:motorcycle_delete' motorcycle.pk %}" class="btn btn-danger">Delete</a>
+        <a href="{% url 'parc:motorcycle_list' %}" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+{% endblock %}
